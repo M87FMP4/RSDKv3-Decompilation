@@ -1,4 +1,7 @@
 #include "RetroEngine.hpp"
+#if RETRO_DISCORD_RPC
+#include "DiscordPresence.hpp"
+#endif
 
 #if RETRO_PLATFORM == RETRO_WIN && _MSC_VER
 #include <Windows.h>
@@ -338,6 +341,9 @@ void InitUserdata()
     FileIO *file = fOpen(buffer, "rb");
     IniParser ini;
     if (!file) {
+#if RETRO_DISCORD_RPC
+        ini.SetString("Discord", "ClientID", discordClientId);
+#endif
         ini.SetBool("Dev", "DevMenu", Engine.devMenu = false);
         ini.SetBool("Dev", "EngineDebugMode", engineDebugMode = false);
         ini.SetBool("Dev", "TxtScripts", forceUseScripts = false);
@@ -441,6 +447,10 @@ void InitUserdata()
         fClose(file);
         ini = IniParser(buffer, false);
 
+#if RETRO_DISCORD_RPC
+        if (!ini.GetString("Discord", "ClientID", discordClientId))
+            StrCopy(discordClientId, "");
+#endif
         if (!ini.GetBool("Dev", "DevMenu", &Engine.devMenu))
             Engine.devMenu = false;
         if (!ini.GetBool("Dev", "EngineDebugMode", &engineDebugMode))
@@ -751,6 +761,10 @@ void WriteSettings()
 {
     IniParser ini;
 
+#if RETRO_DISCORD_RPC
+    ini.SetComment("Discord", "ClientIDComment", "Application ID from the Discord Developer Portal; empty disables Rich Presence");
+    ini.SetString("Discord", "ClientID", discordClientId);
+#endif
     ini.SetComment("Dev", "DevMenuComment", "Enable this flag to activate dev menu via the ESC key");
     ini.SetBool("Dev", "DevMenu", Engine.devMenu);
     ini.SetComment("Dev", "DebugModeComment",

@@ -7,6 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		D1500001264A000000000001 /* DiscordPresence.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D1500007264A000000000007 /* DiscordPresence.cpp */; };
+		D1500002264A000000000002 /* discord_rpc.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D1500008264A000000000008 /* discord_rpc.cpp */; };
+		D1500003264A000000000003 /* rpc_connection.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D1500009264A000000000009 /* rpc_connection.cpp */; };
+		D1500004264A000000000004 /* serialization.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D150000A264A00000000000A /* serialization.cpp */; };
+		D1500005264A000000000005 /* connection_unix.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D150000B264A00000000000B /* connection_unix.cpp */; };
+		D1500006264A000000000006 /* discord_register_osx.m in Sources */ = {isa = PBXBuildFile; fileRef = D150000C264A00000000000C /* discord_register_osx.m */; };
 		852B66EB2C861FB900D69DFC /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 852B66E72C861FB800D69DFC /* AppKit.framework */; };
 		852B66EF2C861FF600D69DFC /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 852B66EE2C861FF600D69DFC /* Foundation.framework */; };
 		85A59A142C8ACD43009B9572 /* fcaseopen.c in Sources */ = {isa = PBXBuildFile; fileRef = 85A59A132C8ACD43009B9572 /* fcaseopen.c */; };
@@ -154,6 +160,12 @@
 		C975E72726E32FB700F09AD4 /* ModAPI.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ModAPI.cpp; sourceTree = "<group>"; };
 		C975E72926E32FC600F09AD4 /* tinyxml2.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = tinyxml2.cpp; path = dependencies/all/tinyxml2/tinyxml2.cpp; sourceTree = SOURCE_ROOT; };
 		C975E72B26E3303E00F09AD4 /* OpenGL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenGL.framework; path = System/Library/Frameworks/OpenGL.framework; sourceTree = SDKROOT; };
+		D1500007264A000000000007 /* DiscordPresence.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = DiscordPresence.cpp; path = RSDKv3/DiscordPresence.cpp; sourceTree = SOURCE_ROOT; };
+		D1500008264A000000000008 /* discord_rpc.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = discord_rpc.cpp; path = dependencies/all/discord-rpc/src/discord_rpc.cpp; sourceTree = SOURCE_ROOT; };
+		D1500009264A000000000009 /* rpc_connection.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = rpc_connection.cpp; path = dependencies/all/discord-rpc/src/rpc_connection.cpp; sourceTree = SOURCE_ROOT; };
+		D150000A264A00000000000A /* serialization.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = serialization.cpp; path = dependencies/all/discord-rpc/src/serialization.cpp; sourceTree = SOURCE_ROOT; };
+		D150000B264A00000000000B /* connection_unix.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = connection_unix.cpp; path = dependencies/all/discord-rpc/src/connection_unix.cpp; sourceTree = SOURCE_ROOT; };
+		D150000C264A00000000000C /* discord_register_osx.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = discord_register_osx.m; path = dependencies/all/discord-rpc/src/discord_register_osx.m; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -215,6 +227,12 @@
 		C962193F25898B6700B47AB3 /* Source Files */ = {
 			isa = PBXGroup;
 			children = (
+				D1500007264A000000000007 /* DiscordPresence.cpp */,
+				D1500008264A000000000008 /* discord_rpc.cpp */,
+				D1500009264A000000000009 /* rpc_connection.cpp */,
+				D150000A264A00000000000A /* serialization.cpp */,
+				D150000B264A00000000000B /* connection_unix.cpp */,
+				D150000C264A00000000000C /* discord_register_osx.m */,
 				C975E72726E32FB700F09AD4 /* ModAPI.cpp */,
 				C92834CF2615E66D00D51CCE /* Animation.cpp */,
 				C92834C62615E66C00D51CCE /* Audio.cpp */,
@@ -426,6 +444,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D1500001264A000000000001 /* DiscordPresence.cpp in Sources */,
+				D1500002264A000000000002 /* discord_rpc.cpp in Sources */,
+				D1500003264A000000000003 /* rpc_connection.cpp in Sources */,
+				D1500004264A000000000004 /* serialization.cpp in Sources */,
+				D1500005264A000000000005 /* connection_unix.cpp in Sources */,
+				D1500006264A000000000006 /* discord_register_osx.m in Sources */,
 				C92834E22615E66D00D51CCE /* Collision.cpp in Sources */,
 				C92834D32615E66D00D51CCE /* Scene.cpp in Sources */,
 				C92834D42615E66D00D51CCE /* Scene3D.cpp in Sources */,
@@ -590,7 +614,17 @@
 					"$(inherited)",
 					"$(PROJECT_DIR)/dependencies/mac",
 				);
-				HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/dependencies/all/tinyxml2";
+				HEADER_SEARCH_PATHS = (
+					"$(PROJECT_DIR)/dependencies/all/tinyxml2",
+					"$(PROJECT_DIR)/dependencies/all/discord-rpc/include",
+					"$(PROJECT_DIR)/dependencies/all/discord-rpc/src",
+					"$(PROJECT_DIR)/dependencies/all/rapidjson/include",
+				);
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"RETRO_DISCORD_RPC=1",
+					DISCORD_OSX,
+					"$(inherited)",
+				);
 				INFOPLIST_FILE = "$(SRCROOT)/dependencies/mac/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -617,7 +651,17 @@
 					"$(inherited)",
 					"$(PROJECT_DIR)/dependencies/mac",
 				);
-				HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/dependencies/all/tinyxml2";
+				HEADER_SEARCH_PATHS = (
+					"$(PROJECT_DIR)/dependencies/all/tinyxml2",
+					"$(PROJECT_DIR)/dependencies/all/discord-rpc/include",
+					"$(PROJECT_DIR)/dependencies/all/discord-rpc/src",
+					"$(PROJECT_DIR)/dependencies/all/rapidjson/include",
+				);
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"RETRO_DISCORD_RPC=1",
+					DISCORD_OSX,
+					"$(inherited)",
+				);
 				INFOPLIST_FILE = "$(SRCROOT)/dependencies/mac/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

@@ -242,6 +242,7 @@
   <ItemGroup>
     <Image Include="win.ico" />
   </ItemGroup>
+  <Import Project="$(SolutionDir)props\discord_rpc.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

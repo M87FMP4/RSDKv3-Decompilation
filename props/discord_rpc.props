@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>RETRO_DISCORD_RPC=1;DISCORD_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(SolutionDir)dependencies/all/discord-rpc/include/;$(SolutionDir)dependencies/all/discord-rpc/src/;$(SolutionDir)dependencies/all/rapidjson/include/;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>psapi.lib;advapi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="$(SolutionDir)RSDKv3\DiscordPresence.cpp" />
+    <ClCompile Include="$(SolutionDir)dependencies\all\discord-rpc\src\discord_rpc.cpp" />
+    <ClCompile Include="$(SolutionDir)dependencies\all\discord-rpc\src\rpc_connection.cpp" />
+    <ClCompile Include="$(SolutionDir)dependencies\all\discord-rpc\src\serialization.cpp" />
+    <ClCompile Include="$(SolutionDir)dependencies\all\discord-rpc\src\connection_win.cpp" />
+    <ClCompile Include="$(SolutionDir)dependencies\all\discord-rpc\src\discord_register_win.cpp" />
+  </ItemGroup>
+</Project>
