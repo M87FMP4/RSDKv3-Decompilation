@@ -125,8 +125,17 @@ endif()
 if(COMPILE_THEORA)
     set(THEORA_DIR dependencies/${DEP_PATH}/libtheora)
 
-    add_library(libtheora STATIC
-        ${THEORA_DIR}/lib/analyze.c
+    if(NOT EXISTS ${THEORA_DIR}/lib)
+        message(FATAL_ERROR
+            "libtheora sources not found in ${THEORA_DIR}.\n"
+            "Either install a Theora package (e.g. 'vcpkg install theora' / libtheora-dev),\n"
+            "or download libtheora from https://xiph.org/downloads/ and unpack it into\n"
+            "'${THEORA_DIR}' as described in dependencies/windows/dependencies.txt.")
+    endif()
+
+    # decoder-only sources (the engine never encodes video). encoder_disabled.c
+    # only exists in the libtheora source tree, so it is added when present.
+    set(THEORA_SOURCES
         ${THEORA_DIR}/lib/apiwrapper.c
         ${THEORA_DIR}/lib/bitpack.c
         ${THEORA_DIR}/lib/cpu.c
@@ -134,26 +143,29 @@ if(COMPILE_THEORA)
         ${THEORA_DIR}/lib/decinfo.c
         ${THEORA_DIR}/lib/decode.c
         ${THEORA_DIR}/lib/dequant.c
-        ${THEORA_DIR}/lib/encapiwrapper.c
-        ${THEORA_DIR}/lib/encfrag.c
-        ${THEORA_DIR}/lib/encinfo.c
-        ${THEORA_DIR}/lib/encode.c
-        ${THEORA_DIR}/lib/encoder_disabled.c
-        ${THEORA_DIR}/lib/enquant.c
-        ${THEORA_DIR}/lib/fdct.c
         ${THEORA_DIR}/lib/fragment.c
         ${THEORA_DIR}/lib/huffdec.c
-        ${THEORA_DIR}/lib/huffenc.c
         ${THEORA_DIR}/lib/idct.c
         ${THEORA_DIR}/lib/info.c
         ${THEORA_DIR}/lib/internal.c
         ${THEORA_DIR}/lib/mathops.c
-        ${THEORA_DIR}/lib/mcenc.c
         ${THEORA_DIR}/lib/quant.c
         ${THEORA_DIR}/lib/rate.c
         ${THEORA_DIR}/lib/state.c
         ${THEORA_DIR}/lib/tokenize.c
     )
+
+    if(EXISTS ${THEORA_DIR}/lib/encoder_disabled.c)
+        list(APPEND THEORA_SOURCES ${THEORA_DIR}/lib/encoder_disabled.c)
+    else()
+        foreach(_theora_enc encapiwrapper encfrag encinfo encode enquant mcenc)
+            if(EXISTS ${THEORA_DIR}/lib/${_theora_enc}.c)
+                list(APPEND THEORA_SOURCES ${THEORA_DIR}/lib/${_theora_enc}.c)
+            endif()
+        endforeach()
+    endif()
+
+    add_library(libtheora STATIC ${THEORA_SOURCES})
 
     target_compile_options(libtheora PRIVATE ${THEORA_FLAGS})
 
